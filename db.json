@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "username": "admin",
+      "fullName": "Quản trị viên Hệ thống",
+      "role": "admin",
+      "salt": "67e6b16032cf5679d78794398db1aae8",
+      "passwordHash": "7ad623fb80f98d98d636eae813a2355ae2c12ff51fb7e559c33180c78e034314"
+    }
+  ],
+  "categories": [
+    {
+      "id": "TLoai1",
+      "name": "Chính trị – pháp luật"
+    },
+    {
+      "id": "TLoai2",
+      "name": "Giáo trình"
+    },
+    {
+      "id": "TLoai3",
+      "name": "Khoa học công nghệ – Kinh tế"
+    },
+    {
+      "id": "TLoai4",
+      "name": "Sách thiếu nhi"
+    },
+    {
+      "id": "TLoai5",
+      "name": "Truyện, tiểu thuyết"
+    },
+    {
+      "id": "TLoai6",
+      "name": "Văn hóa xã hội – Lịch sử"
+    }
+  ],
+  "publishers": [
+    {
+      "id": "NXB01",
+      "name": "Nhà xuất bản Hội Nhà văn",
+      "address": "65 Nguyễn Du, Hà Nội",
+      "phone": "02438222135"
+    },
+    {
+      "id": "NXB02",
+      "name": "Nhà xuất bản Giáo dục Việt Nam",
+      "address": "81 Trần Hưng Đạo, Hà Nội",
+      "phone": "02438220801"
+    },
+    {
+      "id": "NXB03",
+      "name": "Nhà xuất bản Trẻ",
+      "address": "161B Lý Chính Thắng, TP.HCM",
+      "phone": "02839316289"
+    }
+  ],
+  "faculties": [
+    {
+      "id": "KHOA01",
+      "name": "Khoa Công nghệ thông tin"
+    },
+    {
+      "id": "KHOA02",
+      "name": "Khoa Khoa học Xã hội"
+    },
+    {
+      "id": "KHOA03",
+      "name": "Khoa Kinh tế - Quản trị"
+    },
+    {
+      "id": "KHOA04",
+      "name": "Khoa Sư Phạm"
+    }
+  ],
+  "majors": [
+    {
+      "id": "NG01",
+      "name": "Khoa học máy tính",
+      "facultyId": "KHOA01"
+    },
+    {
+      "id": "NG02",
+      "name": "Hệ thống thông tin",
+      "facultyId": "KHOA01"
+    },
+    {
+      "id": "NG03",
+      "name": "Xã hội học",
+      "facultyId": "KHOA02"
+    },
+    {
+      "id": "NG04",
+      "name": "Quản trị kinh doanh",
+      "facultyId": "KHOA03"
+    }
+  ],
+  "readers": [
+    {
+      "id": "DG_786116",
+      "name": "Hà",
+      "facultyId": "KHOA02",
+      "majorId": "NG01",
+      "position": "Sinh Viên",
+      "gender": "Nữ",
+      "birthYear": "2003",
+      "address": "4221 Phố Mẫn Trúc Liễu, Hải Phòng",
+      "phone": "(84)(74)691-5061",
+      "email": "bach.binh@mau.org",
+      "hometown": "Hải Phòng"
+    },
+    {
+      "id": "DG_4502567",
+      "name": "Tuấn",
+      "facultyId": "KHOA01",
+      "majorId": "NG02",
+      "position": "Sinh Viên",
+      "gender": "Nam",
+      "birthYear": "2004",
+      "address": "1600 Phường Kim Lệ, Điện Biên",
+      "phone": "(0166)394-4855",
+      "email": "utong@chu.com",
+      "hometown": "Điện Biên"
+    },
+    {
+      "id": "DG_230851",
+      "name": "Anh",
+      "facultyId": "KHOA04",
+      "majorId": "NG01",
+      "position": "Giảng Viên",
+      "gender": "Nữ",
+      "birthYear": "1995",
+      "address": "9 Ấp Lai Lam, Ninh Thuận",
+      "phone": "84-351-010-1985",
+      "email": "adinh@gmail.com",
+      "hometown": "Ninh Thuận"
+    }
+  ],
+  "books": [
+    {
+      "id": "S001",
+      "name": "BỘ SÁCH HẠT GIỐNG CHO TÂM HỒN",
+      "author": "Hùng",
+      "categoryId": "TLoai2",
+      "publisherId": "NXB01",
+      "quantity": 5,
+      "image": "images/BỘ SÁCH HẠT GIỐNG CHO TÂM HỒN.webp"
+    },
+    {
+      "id": "S002",
+      "name": "LÀM CHỦ TƯ DUY THAY ĐỔI VẬN MỆNH",
+      "author": "Hà Nguyễn",
+      "categoryId": "TLoai2",
+      "publisherId": "NXB01",
+      "quantity": 4,
+      "image": "images/LÀM CHỦ TƯ DUY THAY ĐỔI VẬN MỆNH.jpg"
+    },
+    {
+      "id": "S003",
+      "name": "HIẾN PHÁP & PHÁP LUẬT ĐẠI CƯƠNG",
+      "author": "Trần Minh",
+      "categoryId": "TLoai1",
+      "publisherId": "NXB02",
+      "quantity": 4,
+      "image": "images/HIẾN PHÁP & PHÁP LUẬT ĐẠI CƯƠNG.jpg"
+    },
+    {
+      "id": "S004",
+      "name": "LỊCH SỬ VĂN MINH THẾ GIỚI",
+      "author": "Lê Văn",
+      "categoryId": "TLoai6",
+      "publisherId": "NXB03",
+      "quantity": 3,
+      "image": "images/LỊCH SỬ VĂN MINH THẾ GIỚI.svg"
+    },
+    {
+      "id": "S005",
+      "name": "DẾ MÈN PHIÊU LƯU KÝ",
+      "author": "Tô Hoài",
+      "categoryId": "TLoai4",
+      "publisherId": "NXB03",
+      "quantity": 2,
+      "image": "images/DẾ MÈN PHIÊU LƯU KÝ.webp"
+    },
+    {
+      "id": "S006",
+      "name": "NHÀ GIẢ KIM",
+      "author": "Paulo Coelho",
+      "categoryId": "TLoai5",
+      "publisherId": "NXB01",
+      "quantity": 2,
+      "image": "images/NHÀ GIẢ KIM.png"
+    }
+  ],
+  "borrows": [
+    {
+      "id": "MM_4749",
+      "readerId": "DG_786116",
+      "createdBy": "Quản trị viên",
+      "bookId": "S001",
+      "quantity": 1,
+      "borrowDate": "2026-11-09",
+      "dueDate": "2026-12-06",
+      "returned": true,
+      "returnDate": "2026-12-01"
+    },
+    {
+      "id": "MM_3625",
+      "readerId": "DG_786116",
+      "createdBy": "Quản trị viên",
+      "bookId": "S001",
+      "quantity": 1,
+      "borrowDate": "2026-11-17",
+      "dueDate": "2026-12-01",
+      "returned": false,
+      "returnDate": ""
+    },
+    {
+      "id": "MM_3524",
+      "readerId": "DG_4502567",
+      "createdBy": "Quản trị viên",
+      "bookId": "S002",
+      "quantity": 1,
+      "borrowDate": "2026-12-02",
+      "dueDate": "2026-12-20",
+      "returned": false,
+      "returnDate": ""
+    },
+    {
+      "id": "MM4",
+      "readerId": "DG_230851",
+      "bookId": "S006",
+      "quantity": 1,
+      "borrowDate": "2026-12-14",
+      "dueDate": "2026-12-14",
+      "returned": false,
+      "returnDate": "",
+      "createdBy": "lục thị chinh"
+    }
+  ]
+}

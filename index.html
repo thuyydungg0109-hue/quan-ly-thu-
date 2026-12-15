@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý thư viện</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- Khung chính của ứng dụng -->
+<div class="app">
+
+  <!-- Thanh điều hướng bên trái -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">📖</div>
+      <div class="brand-text">QUẢN LÝ THƯ VIỆN</div>
+    </div>
+    <div class="sidebar-user" id="sidebarUserInfo"></div>
+    <nav class="sidebar-nav">
+      <button class="menu active" data-page="dashboard"><span>📊</span> Quản trị hệ thống</button>
+      <div class="nav-group-label">CHỨC NĂNG ỨNG DỤNG</div>
+      <button class="menu" data-page="readers"><span>👥</span> Quản lý Độc giả</button>
+      <button class="menu" data-page="books"><span>📚</span> Quản lý Sách</button>
+      <button class="menu" data-page="borrows"><span>📋</span> Quản lý Mượn Sách</button>
+      <button class="menu" data-page="returns"><span>↩️</span> Quản lý Trả Sách</button>
+    </nav>
+  </aside>
+
+  <!-- Khu vực nội dung và thanh công cụ -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="role-badge" id="topbarRoleBadge">Chế độ: Người dùng vãng lai</span>
+      </div>
+      <div class="topbar-right">
+        <div id="jsonActions" style="display:none; align-items:center; gap:8px;">
+          <button class="btn btn-outline" type="button" onclick="luuDuLieuRaJSON()">Lưu tệp JSON</button>
+          <button class="btn btn-outline" type="button" onclick="moChonFileJSON()">Nhập JSON</button>
+          <input id="jsonFileInput" type="file" accept=".json,application/json" style="display:none"
+            onchange="nhapDuLieuTuJSON(event)">
+        </div>
+        <div id="authActions"></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="page-header"><h1 id="pageTitle">Màn Hình Quản Trị Hệ Thống</h1></div>
+
+      <!-- Trang quản trị và thống kê -->
+      <section id="dashboard" class="page active">
+        <div class="panel overview-chart-panel">
+          <div class="overview-chart-header">
+            <h3 class="chart-title">BIỂU ĐỒ THỐNG KÊ TỔNG QUAN</h3>
+            <button class="btn btn-outline btn-sm" onclick="lamMoiToanBoDuLieu()">Làm mới dữ liệu</button>
+          </div>
+          <div id="overviewChart" class="overview-chart"></div>
+        </div>
+
+        <div class="panel system-table-panel">
+          <h3 class="chart-title">BẢNG QUẢN LÝ HỆ THỐNG</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr class="thead-mint">
+                  <th>STT</th>
+                  <th>Chức Năng</th>
+                  <th>Nội Dung Quản Lý</th>
+                  <th>Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><strong>Quản Lý Sách</strong></td>
+                  <td>Danh mục, thể loại, nhà xuất bản và thông tin từng quyển sách</td>
+                  <td>
+                    <!-- onclick: Sự kiện khi người dùng nhấn nút. -->
+                    <button class="btn btn-blue btn-sm"
+                      onclick="moTrangQuanLy('books','bookListPanel')">
+                      Mở quản lý
+                    </button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>2</td>
+                  <td><strong>Nhập Sách</strong></td>
+                  <td>Thêm sách mới hoặc cập nhật số lượng nhập vào kho</td>
+                  <td>
+                    <button class="btn btn-green btn-sm"
+                      onclick="moTrangQuanLy('books','bookListPanel','add')">
+                      Nhập sách
+                    </button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>3</td>
+                  <td><strong>Quản Lý Mượn – Trả Sách</strong></td>
+                  <td>Lập phiếu mượn, theo dõi hạn trả và ghi nhận trả sách</td>
+                  <td>
+                    <button class="btn btn-blue btn-sm"
+                      onclick="moTrangQuanLy('borrows')">
+                      Mở phiếu mượn
+                    </button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>4</td>
+                  <td><strong>Quản Lý Trả Sách</strong></td>
+                  <td>Xác nhận ngày trả thực tế, tình trạng trả và tiền phạt quá hạn</td>
+                  <td>
+                    <button class="btn btn-green btn-sm"
+                      onclick="moTrangQuanLy('returns')">
+                      Mở quản lý trả
+                    </button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>5</td>
+                  <td><strong>Thống Kê</strong></td>
+                  <td>Tổng sách, sách còn trong kho, sách đang mượn, phiếu quá hạn và độc giả</td>
+                  <td>
+                    <button class="btn btn-outline btn-sm"
+                      onclick="lamMoiToanBoDuLieu()">
+                      Làm mới thống kê
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Quản lý độc giả dạng bảng -->
+      <section id="readers" class="page">
+        <div class="action-bar">
+          <button class="btn btn-green" onclick="inMuc('Danh Sách Độc Giả','readerTable')">
+            In danh sách</button>
+        </div>
+        <div class="panel no-pad">
+          <div class="table-wrap">
+            <table id="readerTable">
+              <thead>
+                <tr class="thead-mint">
+                  <th>Mã Độc giả</th>
+                  <th>Tên Độc giả</th>
+                  <th>Khoa</th>
+                  <th>Ngành</th>
+                  <th>Chức Vụ</th>
+                  <th>Giới Tính</th>
+                  <th>Năm Sinh</th>
+                  <th>Địa Chỉ</th>
+                  <th>Điện thoại</th>
+                  <th>Email</th>
+                  <th>Quê Quán</th>
+                  <th>Sách đã mượn</th>
+                  <th>Sách còn mượn</th>
+                  <th>In phiếu độc giả</th>
+                </tr>
+              </thead>
+              <tbody id="readerList"></tbody><!-- readerList là vị trí JavaScript đưa danh sách độc giả vào bảng. -->
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quản lý sách, thể loại và nhà xuất bản -->
+      <section id="books" class="page">
+        <div class="book-tabs">
+          <button type="button" class="book-tab active" data-book-tab="bookListPanel">
+            Danh sách Sách</button>
+          <button type="button" class="book-tab" data-book-tab="categoryPanel">
+            Thể Loại Sách</button>
+          <button type="button" class="book-tab" data-book-tab="publisherPanel">
+            Nhà Xuất Bản</button>
+        </div>
+        <!-- Tab danh sách sách -->
+        <div id="bookListPanel" class="book-tab-panel active">
+          <div class="action-bar">
+            <button class="btn btn-blue admin-only" onclick="moHopThoaiDuLieu('books')">Thêm mới</button>
+            <button class="btn btn-green" onclick="inMuc('Danh Sách Sách Trong Thư Viện','bookTable')">In danh sách</button>
+            <input id="searchBook" class="search-input" type="search"
+              placeholder="Tìm theo mã sách, tên sách, tác giả...">
+          </div>
+          <!-- Bảng danh sách sách -->
+          <div class="panel no-pad">
+            <div class="table-wrap">
+              <table id="bookTable">
+                <thead>
+                  <tr class="thead-mint">
+                    <th>Hình Ảnh</th>
+                    <th>Mã Sách</th>
+                    <th>Tên Sách</th>
+                    <th>Tác Giả</th>
+                    <th>Thể Loại</th>
+                    <th>Nhà Xuất Bản</th>
+                    <th>Tổng Số</th>
+                    <th>Còn Lại</th>
+                    <th class="admin-only">Chức Năng</th>
+                  </tr>
+                </thead>
+                <tbody id="bookList"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- Tab thể loại sách -->
+        <div id="categoryPanel" class="book-tab-panel">
+          <div class="action-bar">
+            <button class="btn btn-blue admin-only" onclick="moHopThoaiDuLieu('categories')">Thêm Mới</button>
+            <button class="btn btn-green" onclick="inMuc('Danh Sách Thể Loại Sách','categoryTable')">In danh sách</button>
+          </div>
+          <div class="panel no-pad">
+            <div class="table-wrap">
+              <table id="categoryTable">
+                <thead>
+                  <tr class="thead-mint">
+                    <th>Mã Thể Loại</th>
+                    <th>Tên Thể Loại</th>
+                    <th class="admin-only">Chức Năng</th>
+                  </tr>
+                </thead>
+                <tbody id="categoryList"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- Tab nhà xuất bản -->
+        <div id="publisherPanel" class="book-tab-panel">
+          <div class="action-bar">
+            <button class="btn btn-blue admin-only" onclick="moHopThoaiDuLieu('publishers')">Thêm Mới</button>
+            <button class="btn btn-green" onclick="inMuc('Danh Sách Nhà Xuất Bản','publisherTable')">In danh sách</button>
+          </div>
+          <div class="panel no-pad">
+            <div class="table-wrap">
+              <table id="publisherTable">
+                <thead>
+                  <tr class="thead-mint">
+                    <th>Mã NXB</th>
+                    <th>Tên Nhà Xuất Bản</th>
+                    <th>Địa Chỉ</th>
+                    <th>Số Điện Thoại</th>
+                    <th class="admin-only">Chức Năng</th>
+                  </tr>
+                </thead>
+                <tbody id="publisherList"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quản lý mượn sách -->
+      <section id="borrows" class="page">
+        <div class="action-bar">
+          <button class="btn btn-blue admin-only" onclick="moHopThoaiDuLieu('borrows')">Thêm mới</button>
+          <button class="btn btn-green" onclick="inMuc('Danh Sách Mượn Sách','borrowTable')">In danh sách</button>
+        </div>
+
+        <div class="panel no-pad">
+          <div class="table-wrap">
+            <table id="borrowTable">
+              <thead>
+                <tr class="thead-mint">
+                  <th>Mã Mượn</th>
+                  <th>Thông Tin Độc Giả</th>
+                  <th>Người lập</th>
+                  <th>Ngày Mượn</th>
+                  <th>Ngày Dự Định Trả</th>
+                  <th>Ảnh Sách</th>
+                  <th>Thông Tin Sách</th>
+                  <th>Tình Trạng</th>
+                  <th class="admin-only">Chức Năng</th>
+                </tr>
+              </thead>
+              <tbody id="borrowList"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quản lý trả sách và tiền phạt -->
+      <section id="returns" class="page">
+        <div class="action-bar">
+          <button class="btn btn-green" onclick="inMuc('Danh Sách Trả Sách','returnTable')">
+            In danh sách
+          </button>
+        </div>
+
+        <div class="panel no-pad">
+          <div class="table-wrap">
+            <table id="returnTable">
+              <thead>
+                <tr class="thead-mint">
+                  <th>Mã Mượn</th>
+                  <th>Mã Sách</th>
+                  <th>Ảnh Sách</th>
+                  <th>Tên Sách</th>
+                  <th>Độc Giả</th>
+                  <th>Số Lượng</th>
+                  <th>Ngày Mượn</th>
+                  <th>Ngày Dự Định Trả</th>
+                  <th>Ngày Trả Thực Tế</th>
+                  <th>Tình Trạng</th>
+                  <th>Tiền Phạt</th>
+                  <th>Thanh Toán Phạt</th>
+                  <th class="admin-only">Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="returnList"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<!-- Hộp thoại thêm, sửa dữ liệu (Entity Modal). -->
+<div class="modal" id="entityModal" aria-hidden="true">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="entityModalTitle">Thêm mới</h2>
+      <button type="button" class="close-btn" onclick="dongHopThoaiDuLieu()">×</button>
+    </div><form id="entityForm">
+      <div id="entityFormFields" class="form-fields"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-blue">Lưu thông tin</button>
+        <button type="button" class="btn btn-secondary" onclick="dongHopThoaiDuLieu()">Hủy</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- Hộp thoại đăng nhập, đăng ký (Auth Modal). -->
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <h2 id="authModalTitle">Đăng nhập hệ thống</h2>
+      <button type="button" class="close-btn" onclick="dongHopThoaiDangNhap()">×</button>
+    </div>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin" onclick="chuyenCheDoDangNhap('login')">Đăng nhập</button>
+      <button type="button" class="auth-tab" id="tabRegister" onclick="chuyenCheDoDangNhap('register')">Đăng ký tài khoản</button>
+    </div>
+    <form id="authForm" class="form-fields">
+      <label id="authFullNameGroup" style="display:none;">Họ và tên<input id="authFullName" placeholder="Nhập họ tên hiển thị">
+      </label>
+      <label>Tên đăng nhập<input id="authUsername" placeholder="Ví dụ: admin" required></label>
+      <label>Mật khẩu<input id="authPassword" type="password" placeholder="Nhập mật khẩu" required></label>
+      <div class="auth-hint">Tài khoản đăng ký mới chỉ có quyền xem. Quản trị viên sẽ cấp quyền khi cần.</div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-blue" id="authSubmitBtn">Đăng nhập</button>
+        <button type="button" class="btn btn-secondary" onclick="dongHopThoaiDangNhap()">Đóng</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/js/data.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/display.js"></script>
+<script src="/js/forms.js"></script>
+<script src="/js/reports.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
